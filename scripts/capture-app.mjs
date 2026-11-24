@@ -6,12 +6,12 @@
 //
 //   node scripts/capture-app.mjs /tmp/caps
 import { createRequire } from 'module';
-const require = createRequire('/home/asim/Quizup/frontend/package.json');
+const require = createRequire('/home/asim/kwiz/app/frontend/package.json');
 const { chromium } = require('@playwright/test');
 const out = process.argv[2];
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3,
-  storageState: '/home/asim/Quizup/frontend/e2e/.auth/alice.json', isMobile: true, hasTouch: true });
+  storageState: '/home/asim/kwiz/app/frontend/e2e/.auth/alice.json', isMobile: true, hasTouch: true });
 // Bot photos have no known licence: blank every avatar_url so the game draws its letter avatars
 const strip = v => Array.isArray(v) ? v.map(strip) : v && typeof v === 'object'
   ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'avatar_url' ? null : strip(x)])) : v;

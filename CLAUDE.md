@@ -1,8 +1,8 @@
 # CLAUDE.md — KWIZ.LIVE website
 
-The marketing site for KWIZ.LIVE (https://kwiz.live), split out of `/home/asim/Quizup`
-(`landing/`). Static HTML, no build. The game is `/home/asim/Quizup`, the admin panel
-`/home/asim/Quizup-Operator`.
+The marketing site for KWIZ.LIVE (https://kwiz.live), split out of `/home/asim/kwiz/app`
+(`landing/`). Static HTML, no build. The game is `/home/asim/kwiz/app`, the admin panel
+`/home/asim/kwiz/operator`.
 
 - **Look: Showdown, same as the game.** Cream halftone ground (`#FFF1D0`), 3px ink
   (`#14142B`) outlines, hard offset shadows, Lilita One + Nunito, Press Start 2P for short caps
