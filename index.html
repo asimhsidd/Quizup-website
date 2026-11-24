@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KWIZ.LIVE - Your trivia rival lives next door</title>
-  <meta name="description" content="Someone near you thinks they know more than you. KWIZ.LIVE shows who's playing in your neighbourhood, so you can challenge them in one tap and win topics for your city. Coming soon to Android.">
+  <meta name="description" content="Someone near you thinks they know more than you. KWIZ.LIVE shows who's playing in your neighbourhood, so you can challenge them in one tap, win topics for your city, and host trivia nights for your friends. Coming soon to Android.">
   <meta name="theme-color" content="#FFF1D0">
   <meta property="og:site_name" content="KWIZ.LIVE">
   <meta property="og:title" content="KWIZ.LIVE - Your trivia rival lives next door">
@@ -657,6 +657,25 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .coverage-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+      padding: 14px 18px;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      background: var(--yellow);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .coverage-strip svg { flex: 0 0 auto; }
+    .coverage-strip strong { font-weight: 900; }
+    .coverage-strip + .privacy-strip { margin-top: 12px; }
+
     /* ---------- Friends: rivals become mates ---------- */
     .friends {
       border-block: 3px solid var(--ink);
@@ -969,6 +988,113 @@
     }
     .climb span.up { background: var(--yellow); box-shadow: var(--shadow-sm); }
     .climb b { color: var(--green-dark); font-size: 12px; }
+
+    /* ---------- Private rooms ---------- */
+    .rooms {
+      border-bottom: 3px solid var(--ink);
+      background-color: var(--yellow);
+      background-image: radial-gradient(rgba(20, 20, 43, 0.12) 2px, transparent 2.2px);
+      background-size: 16px 16px;
+    }
+    .rooms .section-copy { color: rgba(20, 20, 43, 0.8); }
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .room-card {
+      padding: 20px;
+      background: var(--purple);
+      color: #fff;
+      transform: rotate(-0.6deg);
+      display: grid;
+      gap: 14px;
+    }
+    .room-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .room-host { font-size: 11px; color: var(--yellow); margin-bottom: 6px; }
+    .room-top h3 { font-size: clamp(32px, 4vw, 44px); line-height: 0.95; }
+    .room-top .badge { color: var(--ink); flex: 0 0 auto; }
+    .room-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+    .room-chip {
+      padding: 4px 11px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 15px;
+    }
+    .room-reveal {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      background: #fff;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .room-reveal .pixel { font-size: 10px; color: var(--muted); }
+    .pick {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 42px;
+      padding: 4px 6px 4px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: #F4EEE0;
+      font-size: 19px;
+    }
+    .pick.right { background: var(--green); }
+    .faces { display: flex; }
+    .faces i {
+      width: 30px;
+      height: 30px;
+      margin-left: -7px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font: 400 14px/1 "Lilita One", "Nunito", sans-serif;
+      font-style: normal;
+    }
+    .race { list-style: none; padding: 0; display: grid; gap: 7px; }
+    .race li {
+      display: grid;
+      grid-template-columns: 22px minmax(84px, auto) 1fr auto;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 4px 10px;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 900;
+    }
+    .race li.you { background: var(--yellow); box-shadow: var(--shadow-sm); }
+    .race .who { display: flex; align-items: center; gap: 7px; }
+    .race .avatar { width: 28px; height: 28px; border-width: 2px; font-size: 14px; font-style: normal; }
+    .race .bar { height: 12px; border: 2px solid var(--ink); border-radius: 999px; background: #F1E6C8; overflow: hidden; }
+    .race .bar b { display: block; height: 100%; width: var(--w); background: var(--pink); border-right: 2px solid var(--ink); }
+    .rooms-fine { font-size: 14px; font-weight: 800; color: rgba(20, 20, 43, 0.75); padding-left: 4px; }
+
+    /* ---------- Championships ---------- */
+    .modes { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; max-width: 460px; }
+    .modes li {
+      padding: 6px 9px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 9px;
+    }
+    .live-panel .pixel .eyebrow-dot { display: inline-block; vertical-align: middle; margin-right: 6px; }
+    .features.titles { margin-top: 22px; }
+    .features.titles .feature { min-height: 220px; }
 
     .features {
       display: grid;
@@ -1365,6 +1491,7 @@
       .playground,
       .local-grid,
       .friends-grid,
+      .rooms-grid,
       .cta-card {
         grid-template-columns: 1fr;
       }
@@ -1399,6 +1526,10 @@
       .map-toggle button { min-height: 40px; font-size: 17px; padding: 0 12px; }
       .map-caption { display: none; }
       .privacy-strip { align-items: flex-start; font-size: 14px; }
+      .coverage-strip { align-items: flex-start; font-size: 14px; }
+      .room-card { padding: 16px; }
+      .race li { grid-template-columns: 18px auto 1fr auto; gap: 7px; padding: 4px 8px; }
+      .race .who { font-size: 14px; }
       .cta-card::after { width: 150px; height: 150px; right: -60px; top: -60px; }
       .notify-row { flex-direction: column; }
       .notify input[type="email"] { flex: none; width: 100%; }
@@ -1433,8 +1564,9 @@
         <a href="#nearby">Near you</a>
         <a href="#how">How it plays</a>
         <a href="#friends">Friends</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#events">Events</a>
         <a href="#features">Features</a>
-        <a href="#ranks">Ranks</a>
       </div>
       <a class="btn press" href="#get" data-umami-event="nav-get-the-app"><span>Get <span class="wide">the </span>app</span></a>
     </div>
@@ -1446,7 +1578,7 @@
         <div>
           <p class="eyebrow pixel reveal"><span class="eyebrow-dot blink" aria-hidden="true"></span> Who's playing near you?</p>
           <h1 class="display reveal" id="hero-title">Your rival lives <span class="pink-word" style="white-space:nowrap">next door</span></h1>
-          <p class="hero-copy reveal">Someone around the corner thinks they know more than you. KWIZ.LIVE shows who's playing near you, so you can find them, challenge them, and settle it. Coming soon to Android.</p>
+          <p class="hero-copy reveal">Someone around the corner thinks they know more than you. KWIZ.LIVE shows who's playing near you, wherever you are, so you can find them, challenge them, and settle it. Coming soon to Android.</p>
           <div class="hero-actions reveal">
             <div class="store-cta" role="img" aria-label="Coming soon to Google Play"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="#FFE14D" stroke="#fff" stroke-width="2"/><path d="M10.5 9.5v5l4-2.5z" fill="#14142B"/></svg><span><small>Coming soon to</small><strong>Google Play</strong></span><span class="soon pixel" aria-hidden="true">Soon</span></div>
             <a class="btn secondary press" href="#nearby" data-umami-event="hero-find-near-you">Find who's near you</a>
@@ -1454,8 +1586,8 @@
           <div class="stat-row reveal" aria-label="Game highlights">
             <span class="stat-pill">Players near you</span>
             <span class="stat-pill">City clans</span>
-            <span class="stat-pill">Live map</span>
-            <span class="stat-pill">Any topic</span>
+            <span class="stat-pill">Private rooms</span>
+            <span class="stat-pill">Live events</span>
             <span class="stat-pill">Friends &amp; chat</span>
           </div>
         </div>
@@ -1470,7 +1602,7 @@
           </div>
           <div class="phone bob">
             <div class="screen">
-              <img src="/img/app-clans.webp" width="720" height="1558" alt="The KWIZ Clans tab: players near you at the top, then a map of Sydney with each area's most played topic and its crown holder." fetchpriority="high">
+              <img src="/img/app-clans.webp" width="720" height="1558" alt="The KWIZ Discover tab's map: Sydney, area by area, with each area's most played topic and its crown holder, and your city clan's month below." fetchpriority="high">
             </div>
           </div>
         </div>
@@ -1481,10 +1613,10 @@
       <div class="section-inner">
         <div class="section-head">
           <div>
-            <p class="reveal"><span class="section-kicker pixel">Near you</span><span class="au-pill pixel"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="#FF4D8D" stroke="#14142B" stroke-width="2.5"/><circle cx="12" cy="10" r="2.5" fill="#fff" stroke="#14142B" stroke-width="2"/></svg> Starting in Australia</span></p>
+            <p class="reveal"><span class="section-kicker pixel">Near you</span><span class="au-pill pixel"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="#FF4D8D" stroke="#14142B" stroke-width="2.5"/><circle cx="12" cy="10" r="2.5" fill="#fff" stroke="#14142B" stroke-width="2"/></svg> Play anywhere</span></p>
             <h2 class="section-title display reveal" id="nearby-title">Your neighbourhood is the arena</h2>
           </div>
-          <p class="section-copy reveal">Every part of town, every city, one live map. See who's playing around you, take on the local champions, and put your city on top.</p>
+          <p class="section-copy reveal">Every part of town, every city, one live map. Wherever you are, see who's playing around you, take on the local champions, and put your city on top.</p>
         </div>
 
         <div class="local-grid">
@@ -1493,6 +1625,7 @@
                  alt="The KWIZ map of Sydney: each area shows its most played topic, its player count, and a crown for the local leader.">
             <figcaption class="map-caption" id="map-caption">Sydney, area by area: what each part of town plays most, and who wears the crown.</figcaption>
             <div class="map-toggle" role="group" aria-label="Map level">
+              <button type="button" data-map="world" aria-pressed="false" data-umami-event="map-world">World</button>
               <button type="button" data-map="australia" aria-pressed="false" data-umami-event="map-australia">Australia</button>
               <button type="button" data-map="sydney" aria-pressed="true">Sydney</button>
             </div>
@@ -1517,7 +1650,7 @@
             </article>
 
             <article class="local-card sticker reveal">
-              <div class="row-head"><h3 class="display">Play for your city</h3><small>October</small></div>
+              <div class="row-head"><h3 class="display">Play for your city</h3><small>This month</small></div>
               <ol class="ladder" aria-label="Example clan ladder">
                 <li class="you display"><span>1</span><span>Sydney <em>/ you</em></span><span>18.7K</span></li>
                 <li class="display"><span>2</span><span>Melbourne</span><span>15.8K</span></li>
@@ -1528,7 +1661,8 @@
           </div>
         </div>
 
-        <p class="privacy-strip reveal"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z" fill="#3DDC84" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#14142B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Location is opt-in. Other players see your city, never your suburb or exact spot. Hide it, or turn off nearby challenges, any time in Settings.</span></p>
+        <p class="coverage-strip reveal"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#2EC4D6" stroke="#14142B" stroke-width="2.2"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z" fill="none" stroke="#14142B" stroke-width="2"/></svg><span>Players near you works everywhere. The clan maps and city ladders open first in <strong>Australia, New Zealand, the UK, Ireland and Canada</strong>, with more countries on the way.</span></p>
+        <p class="privacy-strip reveal"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z" fill="#3DDC84" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#14142B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Location is opt-in. Other players see your city, never your suburb or exact spot. Hide it, turn off nearby challenges, or leave Discover, any time in Settings.</span></p>
       </div>
     </section>
 
@@ -1577,7 +1711,7 @@
               </div>
             </div>
             <h3 class="display">Pick your rival</h3>
-            <p>Challenge a player nearby or the local crown holder, on any topic, even one you make up.</p>
+            <p>Challenge a player nearby or the local crown holder, on any topic you like.</p>
           </article>
 
           <article class="step s3 sticker-lg reveal" style="--tile:var(--pink)">
@@ -1606,7 +1740,7 @@
             <p class="section-kicker pixel reveal">Friends</p>
             <h2 class="section-title display reveal" id="friends-title">Rivals today,<br> mates tomorrow</h2>
           </div>
-          <p class="section-copy reveal">The player who beat you on Tuesday could be the one you're chatting with by Friday. Follow them, add them, and keep the banter going.</p>
+          <p class="section-copy reveal">The player who beat you on Tuesday could be the one you're chatting with by Friday. Everyone you play lands in Rivals, with the score between you. Get your revenge, then make it official.</p>
         </div>
 
         <div class="friends-grid">
@@ -1634,15 +1768,15 @@
             <div class="friend-points">
               <article class="fp sticker reveal" style="--tile:var(--yellow)">
                 <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4" fill="#fff" stroke="#14142B" stroke-width="2.2"/><path d="M3 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5z" fill="#fff" stroke="#14142B" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 6v6M16 9h6" stroke="#14142B" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-                <div><h3 class="display">Follow anyone</h3><p>Liked the way they played? Follow them and catch their wins, crowns and posts.</p></div>
+                <div><h3 class="display">Every rival on record</h3><p>Rivals keeps everyone you've played and the score between you. Rematch in one tap, or hit Get Revenge straight after a loss.</p></div>
               </article>
               <article class="fp sticker reveal" style="--tile:var(--green)">
                 <span class="ico"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3.6" fill="#fff" stroke="#14142B" stroke-width="2.2"/><circle cx="17.5" cy="8" r="3.6" fill="#fff" stroke="#14142B" stroke-width="2.2"/><path d="M2 20c0-3.6 2.8-5.8 6.5-5.8 1.7 0 3.2.5 4.5 1.3 1.3-.8 2.8-1.3 4.5-1.3 3.7 0 6.5 2.2 6.5 5.8z" fill="#fff" stroke="#14142B" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
-                <div><h3 class="display">Make it official</h3><p>Friends see when you're online, show up in your Friends feed, and can challenge you any time.</p></div>
+                <div><h3 class="display">Follow, then make it official</h3><p>Follow players to catch their wins and crowns. Add them as friends to see when they're online and challenge them any time.</p></div>
               </article>
               <article class="fp sticker reveal" style="--tile:var(--teal)">
                 <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z" fill="#fff" stroke="#14142B" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="#14142B" stroke-width="2" stroke-linecap="round"/></svg></span>
-                <div><h3 class="display">Chat in the game</h3><p>Messages, photos and voice notes, right where you play. Block or report anyone, any time.</p></div>
+                <div><h3 class="display">Chat in the game</h3><p>Messages, photos and voice notes with friends and anyone you've played. Block or report anyone, any time.</p></div>
               </article>
             </div>
           </div>
@@ -1671,6 +1805,163 @@
       </div>
     </section>
 
+    <section id="rooms" class="rooms" aria-labelledby="rooms-title">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <p class="reveal"><span class="section-kicker pixel">Private rooms</span><span class="au-pill pixel"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10.5" rx="2.5" fill="#FFE14D" stroke="#14142B" stroke-width="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="#14142B" stroke-width="2.4"/></svg> Invite only</span></p>
+            <h2 class="section-title display reveal" id="rooms-title">Trivia night, <br>your crew only</h2>
+          </div>
+          <p class="section-copy reveal">Pick a topic, drop one link in the group chat, and everyone plays the same questions at the same second. No pub, no quizmaster, no arguing over the scores.</p>
+        </div>
+
+        <div class="rooms-grid">
+          <article class="room-card sticker-lg reveal" aria-label="Example private room: Friday Trivia Night, round 6 of 10">
+            <div class="room-top">
+              <div>
+                <p class="pixel room-host">Nora's room</p>
+                <h3 class="display stroke">Friday Trivia Night</h3>
+              </div>
+              <span class="badge pixel">6 going</span>
+            </div>
+            <div class="room-meta">
+              <span class="room-chip display">90s Cartoons</span>
+              <span class="room-chip display">Fri / 8:00 pm</span>
+              <span class="room-chip display">Round 6 of 10</span>
+            </div>
+            <div class="room-reveal">
+              <p class="pixel">The answer</p>
+              <div class="pick right"><span class="display">Porkchop</span><span class="faces" aria-hidden="true"><i style="background:var(--purple)">N</i><i style="background:var(--pink)">Y</i><i style="background:var(--orange)">S</i><i style="background:var(--green)">J</i></span></div>
+              <div class="pick"><span class="display">Spot</span><span class="faces" aria-hidden="true"><i style="background:var(--teal)">P</i></span></div>
+            </div>
+            <ol class="race" aria-label="Room leaderboard after round 6">
+              <li style="--w:100%"><span class="display">1</span><span class="who"><i class="avatar display" style="background:var(--purple)">N</i>Nora</span><span class="bar"><b></b></span><span class="display">2,140</span></li>
+              <li class="you" style="--w:92%"><span class="display">2</span><span class="who"><i class="avatar display" style="background:var(--pink)">Y</i>You</span><span class="bar"><b></b></span><span class="display">1,980</span></li>
+              <li style="--w:75%"><span class="display">3</span><span class="who"><i class="avatar display" style="background:var(--orange);color:var(--ink)">S</i>Sam</span><span class="bar"><b></b></span><span class="display">1,610</span></li>
+              <li style="--w:62%"><span class="display">4</span><span class="who"><i class="avatar display" style="background:var(--teal);color:var(--ink)">P</i>Priya</span><span class="bar"><b></b></span><span class="display">1,320</span></li>
+            </ol>
+          </article>
+
+          <div class="friend-points">
+            <article class="fp sticker reveal" style="--tile:var(--pink)">
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6" fill="none" stroke="#14142B" stroke-width="2.6" stroke-linecap="round"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" fill="none" stroke="#14142B" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+              <div><h3 class="display">One link, everyone in</h3><p>Share the room link in your group chat, or invite friends straight from the app. They tap it and land in the lobby.</p></div>
+            </article>
+            <article class="fp sticker reveal" style="--tile:var(--teal)">
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="#fff" stroke="#14142B" stroke-width="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="#14142B" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="15" r="2" fill="#FF4D8D" stroke="#14142B" stroke-width="1.6"/></svg></span>
+              <div><h3 class="display">Now, or Friday at 8</h3><p>Start right away or put it in the diary. Everyone who says they're in gets a reminder before it starts.</p></div>
+            </article>
+            <article class="fp sticker reveal" style="--tile:var(--green)">
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z" fill="#FFE14D" stroke="#14142B" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+              <div><h3 class="display">Same question, same second</h3><p>The fastest right answer scores most. After every round, see the answer, who picked what, and the leaderboard.</p></div>
+            </article>
+            <article class="fp sticker reveal" style="--tile:var(--orange)">
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z" fill="#fff" stroke="#14142B" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="#14142B" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <div><h3 class="display">Banter included</h3><p>Room chat for the trash talk between rounds. The host decides who's in and who's out.</p></div>
+            </article>
+            <p class="rooms-fine">Rooms hold 6 players free, more with KWIZ+.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events" aria-labelledby="events-title">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker pixel reveal">Championships</p>
+            <h2 class="section-title display reveal" id="events-title">Last one standing</h2>
+          </div>
+          <p class="section-copy reveal">Some nights, everyone on KWIZ plays at once. Same questions, same second, and one wrong answer sends you to the stands. The players still standing at the end split the prize pool.</p>
+        </div>
+
+        <div class="playground">
+          <article class="live-panel sticker-lg reveal" aria-label="Example KWIZ Live event">
+            <p class="pixel"><span class="eyebrow-dot blink" aria-hidden="true"></span> KWIZ Live</p>
+            <h3 class="display stroke">Word Rush Night</h3>
+            <p>Build the word from the picture clue before the clock runs out. Themed nights bring their own look and their own way to play.</p>
+            <div class="lobby">
+              <div class="lobby-row">
+                <strong>Prize pool</strong>
+                <span class="badge pixel">4,800 XP</span>
+              </div>
+              <div class="lobby-row">
+                <strong>Still standing</strong>
+                <span class="badge pixel">48 of 312</span>
+              </div>
+              <div class="meter" aria-label="Rounds played: 8 of 12">
+                <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <ul class="modes" aria-label="KWIZ Live game modes">
+              <li class="pixel">Classic</li><li class="pixel">Word Rush</li><li class="pixel">True or False</li><li class="pixel">Odd One Out</li><li class="pixel">Higher or Lower</li><li class="pixel">Who Am I</li><li class="pixel">Map Tap</li>
+            </ul>
+          </article>
+
+          <article class="feed sticker-lg reveal">
+            <h3 class="display">The race, live</h3>
+            <div class="feed-list" role="list">
+              <div class="feed-item" role="listitem">
+                <div class="avatar display" style="background:var(--yellow);color:var(--ink)">N</div>
+                <div>
+                  <p class="feed-text"><strong>NightOwl</strong> survived Word Rush Night and wears the Champion plate.</p>
+                  <p class="feed-meta">Just now / KWIZ Live</p>
+                </div>
+                <span class="badge pixel">Champion</span>
+              </div>
+              <div class="feed-item" role="listitem">
+                <div class="avatar display" style="background:var(--pink)">F</div>
+                <div>
+                  <p class="feed-text"><strong>FoxTrot99</strong> took the Movies crown in Sydney.</p>
+                  <p class="feed-meta">2 min ago / topic crown</p>
+                </div>
+                <span class="badge pixel">Crown</span>
+              </div>
+              <div class="feed-item" role="listitem">
+                <div class="avatar display" style="background:var(--orange);color:var(--ink)">Q</div>
+                <div>
+                  <p class="feed-text"><strong>Brisbane</strong> moved past <strong>Perth</strong> on the clan ladder.</p>
+                  <p class="feed-meta">5 min ago / this month's race</p>
+                </div>
+                <span class="badge pixel">#3</span>
+              </div>
+              <div class="feed-item" role="listitem">
+                <div class="avatar display" style="background:var(--teal);color:var(--ink)">J</div>
+                <div>
+                  <p class="feed-text"><strong>Jules</strong> from Melbourne reached Scholar rank.</p>
+                  <p class="feed-meta">12 min ago / 800 XP milestone</p>
+                </div>
+                <span class="badge pixel">Scholar</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="features titles">
+          <article class="feature sticker reveal" style="--tile:var(--purple);color:#fff">
+            <span class="feature-chip pixel">KWIZ Live</span>
+            <h3 class="display stroke">Event nights</h3>
+            <p style="color:rgba(255,255,255,0.88)">The whole game in one arena. Themed nights bring new modes, from Word Rush to Map Tap. One free life a week.</p>
+          </article>
+          <article class="feature sticker reveal" style="--tile:var(--yellow)">
+            <span class="feature-chip pixel">Champion</span>
+            <h3 class="display">The gold plate</h3>
+            <p>Survive an event and wear the Champion plate for a week. Keep winning for the Bronze, Silver and Gold Live badges.</p>
+          </article>
+          <article class="feature sticker reveal" style="--tile:var(--teal)">
+            <span class="feature-chip pixel">Clans</span>
+            <h3 class="display">Monthly season</h3>
+            <p>Cities race all month on the clan ladder. On the first of the month the table starts fresh and the next race begins.</p>
+          </article>
+          <article class="feature sticker reveal" style="--tile:var(--pink)">
+            <span class="feature-chip pixel">Crowns</span>
+            <h3 class="display">Topic crowns</h3>
+            <p>Top a topic in your city this month and the crown is yours, until somebody takes it off you.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="features" aria-labelledby="features-title">
       <div class="section-inner">
         <div class="section-head">
@@ -1685,99 +1976,47 @@
           <article class="feature sticker reveal" style="--tile:#FF8FB8">
             <span class="feature-chip pixel">PvP</span>
             <h3 class="display">Live battles</h3>
-            <p>Real-time duels with score plates, countdown pressure, and an instant reveal after every answer.</p>
+            <p>Real-time duels with score plates, countdown pressure, an instant reveal, and stickers to rub it in.</p>
+          </article>
+          <article class="feature sticker reveal" style="--tile:var(--yellow)">
+            <span class="feature-chip pixel">Spin</span>
+            <h3 class="display">Lucky Spin</h3>
+            <p>Hit PLAY and the reels land on a topic where someone is already waiting. Not feeling it? Spin again.</p>
           </article>
           <article class="feature sticker reveal" style="--tile:var(--teal)">
             <span class="feature-chip pixel">Topics</span>
             <h3 class="display">Any subject</h3>
-            <p>Pick from curated categories, or name your own niche obsession and get a fresh quiz on it.</p>
-          </article>
-          <article class="feature sticker reveal" style="--tile:var(--yellow)">
-            <span class="feature-chip pixel">Lifelines</span>
-            <h3 class="display">Flip the game</h3>
-            <p>50/50, Shield, Score Heist, and Double Dip turn close rounds into chaos.</p>
+            <p>Hand-picked topics with your country's favourites up front. With KWIZ+, name your own niche and get a fresh quiz on it.</p>
           </article>
           <article class="feature sticker reveal" style="--tile:var(--green)">
-            <span class="feature-chip pixel">Ranks</span>
-            <h3 class="display">XP climb</h3>
-            <p>Progress bars, streak badges, and rank colors make every win feel earned.</p>
+            <span class="feature-chip pixel">Lifelines</span>
+            <h3 class="display">Flip the game</h3>
+            <p>50/50, Shield, Score Heist and Double Dip, bought with coins, turn close rounds into chaos.</p>
           </article>
           <article class="feature sticker reveal" style="--tile:var(--purple);color:#fff">
-            <span class="feature-chip pixel">Pictures</span>
-            <h3 class="display stroke">Picture rounds</h3>
-            <p style="color:rgba(255,255,255,0.88)">Name the flag, the country from its shape, or the landmark in the photo.</p>
+            <span class="feature-chip pixel">Rounds</span>
+            <h3 class="display stroke">Not just A, B, C, D</h3>
+            <p style="color:rgba(255,255,255,0.88)">Name the flag or the landmark, spell the answer from tiles, put things in order, or guess the closest number.</p>
           </article>
           <article class="feature sticker reveal" style="--tile:var(--orange)">
-            <span class="feature-chip pixel">Feed</span>
-            <h3 class="display">Arena chatter</h3>
-            <p>Wins, crowns, streaks and posts from your city, with comments and reactions.</p>
+            <span class="feature-chip pixel">Rewards</span>
+            <h3 class="display">Show up, get paid</h3>
+            <p>A daily reward, plus daily and weekly missions that pay coins the moment you finish them.</p>
+          </article>
+          <article class="feature sticker reveal" style="--tile:#FFFFFF">
+            <span class="feature-chip pixel">KWIZ+</span>
+            <h3 class="display">Go plus</h3>
+            <p>A free lifeline every match, your own topics, daily coins, an extra life in KWIZ Live and bigger rooms.</p>
           </article>
           <article class="feature sticker reveal" style="--tile:#B9A4FF">
             <span class="feature-chip pixel">Async</span>
             <h3 class="display">Play later</h3>
-            <p>Send a duel, take your turn, and let your opponent answer when they are ready.</p>
-          </article>
-          <article class="feature sticker reveal" style="--tile:#FFFFFF">
-            <span class="feature-chip pixel">Android</span>
-            <h3 class="display">Made for phones</h3>
-            <p>A native Android app with alerts the moment a rival challenges you.</p>
+            <p>Send a duel, take your turn, and get an alert on your phone the moment your rival has played.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="community" aria-labelledby="community-title">
-      <div class="section-inner playground">
-        <article class="feed sticker-lg reveal">
-          <h3 class="display" id="community-title">Your city, live</h3>
-          <div class="feed-list" role="list">
-            <div class="feed-item" role="listitem">
-              <div class="avatar display" style="background:var(--pink)">F</div>
-              <div>
-                <p class="feed-text"><strong>FoxTrot99</strong> took the Movies crown in Sydney.</p>
-                <p class="feed-meta">2 min ago / topic crown</p>
-              </div>
-              <span class="badge pixel">Crown</span>
-            </div>
-            <div class="feed-item" role="listitem">
-              <div class="avatar display" style="background:var(--orange);color:var(--ink)">Q</div>
-              <div>
-                <p class="feed-text"><strong>Brisbane</strong> moved past <strong>Perth</strong> on the clan ladder.</p>
-                <p class="feed-meta">5 min ago / October race</p>
-              </div>
-              <span class="badge pixel">#3</span>
-            </div>
-            <div class="feed-item" role="listitem">
-              <div class="avatar display" style="background:var(--teal);color:var(--ink)">N</div>
-              <div>
-                <p class="feed-text"><strong>NightOwl</strong> from Melbourne reached Scholar rank.</p>
-                <p class="feed-meta">12 min ago / 800 XP milestone</p>
-              </div>
-              <span class="badge pixel">+120 XP</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="live-panel sticker-lg reveal">
-          <p class="pixel">KWIZ Live</p>
-          <h3 class="display stroke">Lobby opens soon</h3>
-          <p>Everyone gets the same questions at the same time. Survive to the end and win a share of the XP pool.</p>
-          <div class="lobby">
-            <div class="lobby-row">
-              <strong>Prize pool</strong>
-              <span class="badge pixel">2,500 XP</span>
-            </div>
-            <div class="lobby-row">
-              <strong>Players in</strong>
-              <span class="badge pixel">48</span>
-            </div>
-            <div class="meter" aria-label="Lobby fill meter">
-              <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
 
     <section id="ranks" aria-labelledby="ranks-title">
       <div class="section-inner">
@@ -1879,6 +2118,8 @@
     var maps = {
       sydney: { src: '/img/map-sydney.webp', caption: 'Sydney, area by area: what each part of town plays most, and who wears the crown.',
                 alt: 'The KWIZ map of Sydney: each area shows its most played topic, its player count, and a crown for the local leader.' },
+      world: { src: '/img/map-world.webp', caption: 'Zoom out to the world: every clan country, how many play there, and its top topic.',
+               alt: 'The KWIZ world map: a marker on each clan country with its most played topic and player count.' },
       australia: { src: '/img/map-australia.webp', caption: 'Zoom out: every city in Australia, with its favourite topics and local champions.',
                    alt: 'The KWIZ map of Australia: each city shows its most played topic, its player count, and a crown for the city leader.' }
     };

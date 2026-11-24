@@ -1,4 +1,4 @@
-// Re-captures the game screens the site shows (img/app-clans.webp, img/map-*.webp) from the
+// Re-captures the game screens the site shows (img/app-clans.webp, img/map-*.webp: sydney, australia, world) from the
 // game's local stack (Quizup/docs/local-dev.md): backend :3001 + Vite :5173 up, then
 // `Quizup/local/seed-clans.sh`. Avatar photos are blanked so the game draws letter avatars
 // (the bot photos have no known licence). Writes raw PNGs to the given dir; convert and crop
@@ -23,13 +23,28 @@ await ctx.route('**/api/**', async route => {
 });
 const page = await ctx.newPage();
 await page.goto('http://localhost:5173/');
-await page.getByText('ALL TOPICS').waitFor({ timeout: 40000 });
-await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Clans' }).click();
-await page.waitForTimeout(7000);
+// The map lives in Discover → Map (the dock is Home · Discover · PLAY · Rivals · Me)
+const dock = page.getByRole('navigation', { name: 'Main' });
+await dock.getByRole('button', { name: 'Discover' }).waitFor({ timeout: 40000 });
+await page.waitForTimeout(4000);
+// Home opens with popups (a crown, welcome back, the daily reward): close them first
+for (let i = 0; i < 4; i++) {
+  const close = page.getByRole('button', { name: /^(Not now|Done|Close|Later)$/ }).first();
+  if (!(await close.isVisible().catch(() => false))) break;
+  await close.click(); await page.waitForTimeout(800);
+}
+await dock.getByRole('button', { name: 'Discover' }).click();
+await page.getByRole('tablist', { name: 'Discover' }).getByRole('tab', { name: 'Map' }).click();
+await page.waitForTimeout(8000);
 await page.screenshot({ path: `${out}/screen-clans.png` });
-const map = page.locator('canvas[aria-label="Map"]').locator('xpath=ancestor::*[contains(@class,"rounded")][1]');
-await map.screenshot({ path: `${out}/map-sydney.png` });
-await page.getByRole('button', { name: 'Australia', exact: true }).click();
-await page.waitForTimeout(5000);
-await map.screenshot({ path: `${out}/map-australia.png` });
+// The map's box: the nearest ancestor of the level chips that holds the map canvas
+const map = page.getByRole('button', { name: 'World', exact: true }).locator('xpath=ancestor::*[.//canvas][1]');
+const shoot = async (chip, name) => {
+  await page.getByRole('button', { name: chip, exact: true }).click();
+  await page.waitForTimeout(5000);
+  await map.screenshot({ path: `${out}/map-${name}.png` });
+};
+await shoot('Sydney', 'sydney');
+await shoot('Australia', 'australia');
+await shoot('World', 'world');
 await browser.close();

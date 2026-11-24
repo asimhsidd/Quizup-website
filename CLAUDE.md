@@ -9,10 +9,16 @@ The marketing site for KWIZ.LIVE (https://kwiz.live), split out of `/home/asim/k
   labels. Inline SVG icons, no emoji.
 - **The core message is neighbourhood play.** KWIZ's USP is playing the people near you: the
   "Near you" list, the Clans map (topics as landmarks, crown holders) and city clans. Every
-  section leads with it; the rest of the game (lifelines, any topic, ranks) supports it. Clans
-  are live in Australia first, so say "Starting in Australia". Privacy claims must stay true:
-  location is opt-in, others see the city only (never the suburb or coordinates), and both
-  hiding and nearby challenges are toggles in Profile → Settings.
+  section leads with it; the rest of the game (lifelines, any topic, ranks) supports it. KWIZ is
+  global ("Play anywhere"): Near you works everywhere, while the clan maps and city ladders open
+  country by country (app_config `clan_countries`, today AU, NZ, UK, Ireland, Canada); name them
+  as the first countries, "with more on the way". Privacy claims must stay true: location is
+  opt-in, others see the city only (never the suburb or coordinates), and showing the city,
+  nearby challenges and "Show me in Discover" are toggles in Profile → Settings.
+- **The other highlights:** Private Rooms (`#rooms`; room sizes change in the Operator, so say
+  "6 free, more with KWIZ+", not a number) and championships (`#events`: KWIZ Live event nights,
+  the Champion plate, monthly clan seasons, topic crowns). No cadence ("weekly", "every night")
+  the game doesn't schedule. Ads aren't marketing copy.
 - **App screens are real captures** (`img/`, from `scripts/capture-app.mjs` against the game's
   local stack). Recapture when the Clans tab changes; don't hand-draw the map.
 - **The logo is `kwiz-logo.svg`** (pink bolt on a yellow tile). Pages inline the same drawing
