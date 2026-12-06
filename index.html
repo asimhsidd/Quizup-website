@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KWIZ.LIVE - Your trivia rival lives next door</title>
-  <meta name="description" content="Someone near you thinks they know more than you. KWIZ.LIVE shows who's playing in your neighbourhood, so you can challenge them in one tap, win topics for your city, and host trivia nights for your friends. Coming soon to Android.">
+  <meta name="description" content="Someone near you thinks they know more than you. KWIZ.LIVE shows who's playing in your neighbourhood, so you can challenge them in one tap, win topics for your city, walk into open trivia rooms nearby or host your own for friends. Coming soon to Android.">
   <meta name="theme-color" content="#FFF1D0">
   <meta property="og:site_name" content="KWIZ.LIVE">
   <meta property="og:title" content="KWIZ.LIVE - Your trivia rival lives next door">
@@ -989,7 +989,7 @@
     .climb span.up { background: var(--yellow); box-shadow: var(--shadow-sm); }
     .climb b { color: var(--green-dark); font-size: 12px; }
 
-    /* ---------- Private rooms ---------- */
+    /* ---------- Rooms (open + private) ---------- */
     .rooms {
       border-bottom: 3px solid var(--ink);
       background-color: var(--yellow);
@@ -1080,6 +1080,41 @@
     .race .avatar { width: 28px; height: 28px; border-width: 2px; font-size: 14px; font-style: normal; }
     .race .bar { height: 12px; border: 2px solid var(--ink); border-radius: 999px; background: #F1E6C8; overflow: hidden; }
     .race .bar b { display: block; height: 100%; width: var(--w); background: var(--pink); border-right: 2px solid var(--ink); }
+    .rooms-stack { display: grid; gap: 18px; }
+    .open-list {
+      padding: 14px;
+      background: #fff;
+      transform: rotate(0.5deg);
+      display: grid;
+      gap: 8px;
+    }
+    .open-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .open-head h3 { font-size: 22px; line-height: 1; }
+    .open-head small { font-size: 10px; color: var(--muted); }
+    .open-row {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 6px 6px 8px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: #F4EEE0;
+    }
+    .open-row .avatar { width: 36px; height: 36px; border-width: 2px; font-size: 16px; font-style: normal; }
+    .open-row b { display: block; font: 400 18px/1.05 "Lilita One", "Nunito", sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .open-row span.meta { display: block; font-size: 13px; font-weight: 800; line-height: 1.25; color: var(--muted); }
+    .open-join {
+      padding: 6px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: var(--green);
+      box-shadow: var(--shadow-sm);
+      font-size: 16px;
+      line-height: 1.05;
+      text-align: center;
+    }
+    .open-join small { display: block; font: 800 11px/1 "Nunito", sans-serif; }
     .rooms-fine { font-size: 14px; font-weight: 800; color: rgba(20, 20, 43, 0.75); padding-left: 4px; }
 
     /* ---------- Championships ---------- */
@@ -1586,7 +1621,7 @@
           <div class="stat-row reveal" aria-label="Game highlights">
             <span class="stat-pill">Players near you</span>
             <span class="stat-pill">City clans</span>
-            <span class="stat-pill">Private rooms</span>
+            <span class="stat-pill">Open &amp; private rooms</span>
             <span class="stat-pill">Live events</span>
             <span class="stat-pill">Friends &amp; chat</span>
           </div>
@@ -1809,55 +1844,67 @@
       <div class="section-inner">
         <div class="section-head">
           <div>
-            <p class="reveal"><span class="section-kicker pixel">Private rooms</span><span class="au-pill pixel"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10.5" rx="2.5" fill="#FFE14D" stroke="#14142B" stroke-width="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="#14142B" stroke-width="2.4"/></svg> Invite only</span></p>
-            <h2 class="section-title display reveal" id="rooms-title">Trivia night, <br>your crew only</h2>
+            <p class="reveal"><span class="section-kicker pixel">Rooms</span><span class="au-pill pixel"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#3DDC84" stroke="#14142B" stroke-width="2.4"/></svg> Open or invite only</span></p>
+            <h2 class="section-title display reveal" id="rooms-title">Walk into a room, <br>or host your own</h2>
           </div>
-          <p class="section-copy reveal">Pick a topic, drop one link in the group chat, and everyone plays the same questions at the same second. No pub, no quizmaster, no arguing over the scores.</p>
+          <p class="section-copy reveal">Rooms near you are open and waiting for players: tap Join and you're in the next game. Or keep it to your crew with one link in the group chat. Either way, everyone plays the same questions at the same second.</p>
         </div>
 
         <div class="rooms-grid">
-          <article class="room-card sticker-lg reveal" aria-label="Example private room: Friday Trivia Night, round 6 of 10">
-            <div class="room-top">
-              <div>
-                <p class="pixel room-host">Nora's room</p>
-                <h3 class="display stroke">Friday Trivia Night</h3>
+          <div class="rooms-stack">
+            <article class="open-list sticker reveal" aria-label="Example list of open rooms near you">
+              <div class="open-head"><h3 class="display">Open near you</h3><small class="pixel">3 open</small></div>
+              <div class="open-row"><i class="avatar display" style="background:var(--orange);color:var(--ink)">S</i><div><b>Sam's room</b><span class="meta">Aussie Sport / Near you /&nbsp;4&nbsp;of&nbsp;6</span></div><span class="open-join display">Join<small>0:42</small></span></div>
+              <div class="open-row"><i class="avatar display" style="background:var(--teal);color:var(--ink)">P</i><div><b>Pop quiz o'clock</b><span class="meta">Movies / Newtown /&nbsp;2&nbsp;of&nbsp;6</span></div><span class="open-join display">Join</span></div>
+              <div class="open-row"><i class="avatar display" style="background:var(--pink)">J</i><div><b>Jess's room</b><span class="meta">Geography / Parramatta /&nbsp;1&nbsp;of&nbsp;6</span></div><span class="open-join display">Join</span></div>
+            </article>
+            <article class="room-card sticker-lg reveal" aria-label="Example private room: Friday Trivia Night, round 6 of 10">
+              <div class="room-top">
+                <div>
+                  <p class="pixel room-host">Nora's room</p>
+                  <h3 class="display stroke">Friday Trivia Night</h3>
+                </div>
+                <span class="badge pixel">6 going</span>
               </div>
-              <span class="badge pixel">6 going</span>
-            </div>
-            <div class="room-meta">
-              <span class="room-chip display">90s Cartoons</span>
-              <span class="room-chip display">Fri / 8:00 pm</span>
-              <span class="room-chip display">Round 6 of 10</span>
-            </div>
-            <div class="room-reveal">
-              <p class="pixel">The answer</p>
-              <div class="pick right"><span class="display">Porkchop</span><span class="faces" aria-hidden="true"><i style="background:var(--purple)">N</i><i style="background:var(--pink)">Y</i><i style="background:var(--orange)">S</i><i style="background:var(--green)">J</i></span></div>
-              <div class="pick"><span class="display">Spot</span><span class="faces" aria-hidden="true"><i style="background:var(--teal)">P</i></span></div>
-            </div>
-            <ol class="race" aria-label="Room leaderboard after round 6">
-              <li style="--w:100%"><span class="display">1</span><span class="who"><i class="avatar display" style="background:var(--purple)">N</i>Nora</span><span class="bar"><b></b></span><span class="display">2,140</span></li>
-              <li class="you" style="--w:92%"><span class="display">2</span><span class="who"><i class="avatar display" style="background:var(--pink)">Y</i>You</span><span class="bar"><b></b></span><span class="display">1,980</span></li>
-              <li style="--w:75%"><span class="display">3</span><span class="who"><i class="avatar display" style="background:var(--orange);color:var(--ink)">S</i>Sam</span><span class="bar"><b></b></span><span class="display">1,610</span></li>
-              <li style="--w:62%"><span class="display">4</span><span class="who"><i class="avatar display" style="background:var(--teal);color:var(--ink)">P</i>Priya</span><span class="bar"><b></b></span><span class="display">1,320</span></li>
-            </ol>
-          </article>
+              <div class="room-meta">
+                <span class="room-chip display">90s Cartoons</span>
+                <span class="room-chip display">Invite only</span>
+                <span class="room-chip display">Round 6 of 10</span>
+              </div>
+              <div class="room-reveal">
+                <p class="pixel">The answer</p>
+                <div class="pick right"><span class="display">Porkchop</span><span class="faces" aria-hidden="true"><i style="background:var(--purple)">N</i><i style="background:var(--pink)">Y</i><i style="background:var(--orange)">S</i><i style="background:var(--green)">J</i></span></div>
+                <div class="pick"><span class="display">Spot</span><span class="faces" aria-hidden="true"><i style="background:var(--teal)">P</i></span></div>
+              </div>
+              <ol class="race" aria-label="Room leaderboard after round 6">
+                <li style="--w:100%"><span class="display">1</span><span class="who"><i class="avatar display" style="background:var(--purple)">N</i>Nora</span><span class="bar"><b></b></span><span class="display">2,140</span></li>
+                <li class="you" style="--w:92%"><span class="display">2</span><span class="who"><i class="avatar display" style="background:var(--pink)">Y</i>You</span><span class="bar"><b></b></span><span class="display">1,980</span></li>
+                <li style="--w:75%"><span class="display">3</span><span class="who"><i class="avatar display" style="background:var(--orange);color:var(--ink)">S</i>Sam</span><span class="bar"><b></b></span><span class="display">1,610</span></li>
+                <li style="--w:62%"><span class="display">4</span><span class="who"><i class="avatar display" style="background:var(--teal);color:var(--ink)">P</i>Priya</span><span class="bar"><b></b></span><span class="display">1,320</span></li>
+              </ol>
+            </article>
+          </div>
 
           <div class="friend-points">
+            <article class="fp sticker reveal" style="--tile:var(--yellow)">
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0c0 5-6.5 11.2-6.5 11.2z" fill="#FF4D8D" stroke="#14142B" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="10.2" r="2.4" fill="#fff" stroke="#14142B" stroke-width="1.8"/></svg></span>
+              <div><h3 class="display">Open to people nearby</h3><p>Any host can open their room, and it shows up for players near them, closest first. Once three are in, a countdown starts, so nobody waits on a slow host.</p></div>
+            </article>
             <article class="fp sticker reveal" style="--tile:var(--pink)">
               <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6" fill="none" stroke="#14142B" stroke-width="2.6" stroke-linecap="round"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" fill="none" stroke="#14142B" stroke-width="2.6" stroke-linecap="round"/></svg></span>
-              <div><h3 class="display">One link, everyone in</h3><p>Share the room link in your group chat, or invite friends straight from the app. They tap it and land in the lobby.</p></div>
-            </article>
-            <article class="fp sticker reveal" style="--tile:var(--teal)">
-              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="#fff" stroke="#14142B" stroke-width="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="#14142B" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="15" r="2" fill="#FF4D8D" stroke="#14142B" stroke-width="1.6"/></svg></span>
-              <div><h3 class="display">Now, or Friday at 8</h3><p>Start right away or put it in the diary. Everyone who says they're in gets a reminder before it starts.</p></div>
+              <div><h3 class="display">Or keep it private</h3><p>Share the room link or code in your group chat, or invite friends straight from the app. They tap it and land in the lobby.</p></div>
             </article>
             <article class="fp sticker reveal" style="--tile:var(--green)">
               <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z" fill="#FFE14D" stroke="#14142B" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
-              <div><h3 class="display">Same question, same second</h3><p>The fastest right answer scores most. After every round, see the answer, who picked what, and the leaderboard.</p></div>
+              <div><h3 class="display">Same question, same second</h3><p>The fastest right answer scores most. After every round, see the answer, who picked what, and the leaderboard. Then hit Next game.</p></div>
+            </article>
+            <article class="fp sticker reveal" style="--tile:var(--teal)">
+              <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h10l-3 16H3z" fill="#FF9F1C" stroke="#14142B" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 4h8v16H10z" fill="#FF4D8D" stroke="#14142B" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+              <div><h3 class="display">Tug of War</h3><p>KWIZ+ hosts can split the room into two teams. Pick a side; every round's win drags the line toward the other team.</p></div>
             </article>
             <article class="fp sticker reveal" style="--tile:var(--orange)">
               <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z" fill="#fff" stroke="#14142B" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="#14142B" stroke-width="2" stroke-linecap="round"/></svg></span>
-              <div><h3 class="display">Banter included</h3><p>Room chat for the trash talk between rounds. The host decides who's in and who's out.</p></div>
+              <div><h3 class="display">Banter included</h3><p>Room chat for the trash talk between rounds, quick lines only while a room is open to strangers. The host decides who's in.</p></div>
             </article>
             <p class="rooms-fine">Rooms hold 6 players free, more with KWIZ+.</p>
           </div>
@@ -2006,7 +2053,7 @@
           <article class="feature sticker reveal" style="--tile:#FFFFFF">
             <span class="feature-chip pixel">KWIZ+</span>
             <h3 class="display">Go plus</h3>
-            <p>A free lifeline every match, your own topics, daily coins, an extra life in KWIZ Live and bigger rooms.</p>
+            <p>A free lifeline every match, your own topics, daily coins, an extra life in KWIZ Live, bigger rooms and Tug of War team rooms.</p>
           </article>
           <article class="feature sticker reveal" style="--tile:#B9A4FF">
             <span class="feature-chip pixel">Async</span>

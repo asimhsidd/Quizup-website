@@ -15,8 +15,11 @@ The marketing site for KWIZ.LIVE (https://kwiz.live), split out of `/home/asim/k
   as the first countries, "with more on the way". Privacy claims must stay true: location is
   opt-in, others see the city only (never the suburb or coordinates), and showing the city,
   nearby challenges and "Show me in Discover" are toggles in Profile → Settings.
-- **The other highlights:** Private Rooms (`#rooms`; room sizes change in the Operator, so say
-  "6 free, more with KWIZ+", not a number) and championships (`#events`: KWIZ Live event nights,
+- **The other highlights:** Rooms (`#rooms`), open and private: open rooms near you (any host
+  can open one; listed closest first, auto-start countdown at 3 players, quick lines only),
+  private ones by link or code, Tug of War team rooms for KWIZ+ hosts. Room scheduling is off
+  in the game (`room_scheduling_enabled`), so no "Friday at 8" claims. Room sizes change in the
+  Operator, so say "6 free, more with KWIZ+", not a number and championships (`#events`: KWIZ Live event nights,
   the Champion plate, monthly clan seasons, topic crowns). No cadence ("weekly", "every night")
   the game doesn't schedule. Ads aren't marketing copy.
 - **App screens are real captures** (`img/`, from `scripts/capture-app.mjs` against the game's
