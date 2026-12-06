@@ -17,8 +17,11 @@ The marketing site for KWIZ.LIVE (https://kwiz.live), split out of `/home/asim/k
   nearby challenges and "Show me in Discover" are toggles in Profile → Settings.
 - **The other highlights:** Rooms (`#rooms`), open and private: open rooms near you (any host
   can open one; listed closest first, auto-start countdown at 3 players, quick lines only),
-  private ones by link or code, Tug of War team rooms for KWIZ+ hosts. Room scheduling is off
-  in the game (`room_scheduling_enabled`), so no "Friday at 8" claims. Room sizes change in the
+  private ones by link or code, Tug of War team rooms for KWIZ+ hosts. Scheduling ("Friday at 8") is
+  an Operator switch (`room_scheduling_enabled`, code default off) plus per-host limits; on
+  prod since 2026-12-06 it's ON for KWIZ+ only (`room_free_scheduled` 0, `room_plus_scheduled`
+  5), so the site says "with KWIZ+". Check prod before changing the claim; an open room can't
+  be scheduled. Room sizes change in the
   Operator, so say "6 free, more with KWIZ+", not a number and championships (`#events`: KWIZ Live event nights,
   the Champion plate, monthly clan seasons, topic crowns). No cadence ("weekly", "every night")
   the game doesn't schedule. Ads aren't marketing copy.
